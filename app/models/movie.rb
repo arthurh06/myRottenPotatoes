@@ -1,0 +1,3 @@
+class Movie < ApplicationRecord
+  RATINGS = ['Livre', '10', '12', '14', '16', '18']
+end

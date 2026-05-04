@@ -1,0 +1,40 @@
+<h1>Movies</h1>
+
+<%= form_with url: movies_path, method: :get, local: true do %>
+  <% @all_ratings.each do |rating| %>
+    <%= check_box_tag "ratings[#{rating}]", 1, @selected_ratings.include?(rating) %>
+    <%= rating %>
+  <% end %>
+
+  <%= submit_tag "Refresh" %>
+<% end %>
+
+<table>
+  <tr>
+    <th>
+      <%= link_to "Title", movies_path(sort: 'title', ratings: params[:ratings]&.to_unsafe_h) %>
+    </th>
+    <th>Rating</th>
+    <th>Score</th>
+    <th>
+      <%= link_to "Release Date", movies_path(sort: 'release_date', ratings: params[:ratings]&.to_unsafe_h) %>
+    </th>
+    <th>Actions</th>
+  </tr>
+  
+  <% @movies.each do |movie| %>
+    <tr>
+      <td><%= movie.title %></td>
+      <td><%= movie.rating %></td>
+      <td><%= movie.score %></td>
+      <td><%= movie.release_date %></td>
+      <td>
+        <%= link_to "Show", movie_path(movie) %>
+        <%= link_to "Edit", edit_movie_path(movie) %>
+        <%= link_to "Delete", movie_path(movie), data: { turbo_method: :delete, turbo_confirm: "Are you sure?" } %>
+      </td>
+    </tr>
+  <% end %>
+</table>
+
+<%= link_to "Add Movie", new_movie_path %>

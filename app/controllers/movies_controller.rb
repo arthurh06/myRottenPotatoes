@@ -54,9 +54,15 @@ class MoviesController < ApplicationController
     redirect_to movies_path
   end
 
+  def search_tmdb
+    flash[:notice] = "Movie not found"
+    redirect_to movies_path
+  end
+
   private
 
   def movie_params
     params.require(:movie).permit(:title, :rating, :description, :release_date, :score)
   end
+
 end

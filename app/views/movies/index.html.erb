@@ -1,5 +1,17 @@
 <h1>Movies</h1>
 
+<% if flash[:notice] %>
+  <p style="color: red;"><%= flash[:notice] %></p>
+<% end %>
+
+<h2>Search TMDb</h2>
+
+<%= form_with url: movies_search_tmdb_path, method: :post, local: true do %>
+  <%= label_tag :search_terms, "Search for movie:" %>
+  <%= text_field_tag :search_terms %>
+  <%= submit_tag "Search TMDb" %>
+<% end %>
+
 <%= form_with url: movies_path, method: :get, local: true do %>
   <% @all_ratings.each do |rating| %>
     <%= check_box_tag "ratings[#{rating}]", 1, @selected_ratings.include?(rating) %>
